@@ -28,6 +28,7 @@ and enable optional dependencies for aggregate reflection and expected results.
 | **Memory I/O** | Bounded `span_reader` and `span_writer`, with zero-copy slices and subreaders. |
 | **Stream I/O** | Typed reads and writes over `std::istream` and `std::ostream`. |
 | **Bit fields** | Read, peek, and write 0–64 bits at any bit offset, in MSB-first or LSB-first order. |
+| **Incremental bit input** | Non-throwing reads across chunks with independent word and bit order. |
 | **Byte order** | Little, big, and native endian support, plus constexpr byte swapping. |
 | **Strings & containers** | Null-terminated, fixed-width, and length-prefixed strings; arrays and vectors. |
 | **Aggregate serialization** | Optional Boost.PFR support: serialize fields in declaration order, without struct padding. |

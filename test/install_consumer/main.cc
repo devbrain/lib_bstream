@@ -17,6 +17,10 @@ int main() {
     std::array<uint8_t, 2> bytes{};
     bstream::span_writer writer(bytes);
     writer.write<uint16_t>(0x1234);
+    bstream::incremental_bit_reader<16> bits;
+    const uint8_t* cursor = bytes.data();
+    uint32_t value16{};
+    if (!bits.try_read_bits(cursor, cursor + bytes.size(), 16, value16) || value16 != 0x1234) return 4;
     bstream::span_reader reader(bytes);
     if (reader.read<uint16_t>() != 0x1234) return 1;
 

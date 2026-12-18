@@ -3,6 +3,7 @@ add_executable(bstream_tests
     test_span_reader.cc
     test_stream_reader.cc
     test_bit_reader.cc
+    test_incremental_bit_reader.cc
     test_bit_stream_reader.cc
     test_pfr.cc
     test_writer.cc
@@ -27,7 +28,7 @@ target_link_libraries(bstream_tests PRIVATE
 # Compile each installed header as the first and only include. This catches
 # accidental dependencies on include order and on a particular standard library.
 set(_bstream_headers
-    bit_reader.hh bit_stream_reader.hh bit_stream_writer.hh bit_writer.hh
+    bit_reader.hh incremental_bit_reader.hh bit_stream_reader.hh bit_stream_writer.hh bit_writer.hh
     bstream.hh byte_order.hh error.hh memory_stream.hh pfr_adapter.hh
     span_reader.hh span_writer.hh stream_copier.hh stream_reader.hh
     stream_writer.hh tee_stream.hh types.hh

@@ -183,6 +183,22 @@ namespace {
         //! [tee_input]
     }
 
+    void incremental() {
+        //! [incremental]
+        bstream::incremental_bit_reader<16, bstream::endian::little,
+                                        bstream::bit_order::msb_first> input;
+        const uint8_t first[] = {0x34};
+        const uint8_t second[] = {0x12};
+        const uint8_t* cursor = first;
+        uint32_t field = 0;
+        require(!input.try_read_bits(cursor, first + 1, 8, field));
+        require(input.status() == bstream::bit_read_status::need_input);
+        cursor = second;
+        require(input.try_read_bits(cursor, second + 1, 8, field));
+        require(field == 0x12 && input.bits_in_buffer() == 8);
+        //! [incremental]
+    }
+
     void errors() {
         //! [errors]
         const std::array<uint8_t, 1> truncated{0x12};
@@ -217,6 +233,7 @@ int main() {
 #endif
     bits();
     bit_streams();
+    incremental();
     memory_streams();
     tees_and_copying();
     errors();

@@ -15,6 +15,7 @@
 #include <bstream/span_reader.hh>
 #include <bstream/stream_reader.hh>
 #include <bstream/bit_reader.hh>
+#include <bstream/incremental_bit_reader.hh>
 #include <bstream/bit_stream_reader.hh>
 #include <bstream/span_writer.hh>
 #include <bstream/stream_writer.hh>

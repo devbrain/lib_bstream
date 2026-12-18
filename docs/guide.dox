@@ -215,6 +215,29 @@ accepted payload bits and successful byte writes, excluding alignment padding.
 bit_stream_writer's bulk write_bytes() updates its counter only if the entire
 bulk write succeeds; a failed underlying stream can still have emitted a prefix.
 
+@section incremental_bits Reading successive input chunks
+@snippet usage.cc incremental
+Use incremental_bit_reader for fields of 0 through 32 bits. Choose the word
+width, the byte order within a word, and the order in which a field takes its
+bits from decoded words. MSB-first takes the high bit first and builds the
+field from most to least significant. LSB-first takes the low bit first and
+builds in the other direction.
+
+Both operations advance the input pointer for bytes copied. A failed operation
+leaves the output and logical bit position unchanged. Check status() to
+distinguish need_input from invalid_width. Supply the next unread bytes on
+retry. A chunk may be released once its cursor reaches its end. Only the
+caller knows when a missing byte indicates a truncated stream.
+
+For a little-endian 16-bit reader in MSB-first order, an empty input and an
+8-bit request give need_input, zero bytes copied and zero buffered bits.
+Supplying just 0x34 copies one byte and still gives need_input. There is one
+pending byte. A subsequent call with 0x12 completes 0x1234 and a successful
+8-bit read returns 0x12, with eight bits left. Peeking 12 bits with no new
+input now fails, copying zero bytes and retaining all eight bits. Reading
+four bits then returns 3 and leaves four bits. Alignment preserves pending
+bytes and prefetched whole units. reset() drops all state.
+
 @section streaming_bits Bit fields on standard streams
 @snippet usage.cc bit_streams
 Do not interleave direct stream reads with a bit reader that holds buffered
